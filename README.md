@@ -1,154 +1,154 @@
-# Personal Reasoning System
+# Personal Model for ChatGPT
 
-The Personal Reasoning System is a semi-automatically maintained set of files that gives ChatGPT durable context about how you think, what matters to you, and how you prefer to interact.
+The Personal Model is a compact, revisable set of files that gives ChatGPT durable context about how a user thinks, what matters to them, and how they prefer to interact.
 
-Instead of relying mainly on generic advice aimed at an average person or assembled from average internet opinions, ChatGPT can use:
+It can contain:
 
-- your values and guiding principles;
-- long-term goals and active priorities;
-- important boundaries and recurring tensions;
-- domain-specific context, such as work, health, money, learning, or relationships;
-- preferences for how ChatGPT should communicate, question, challenge, format, and advise you.
+- values and long-term goals;
+- stable reasoning tendencies and recurring tensions;
+- boundaries, commitments, and current operating policies;
+- domain-specific context with durable decision value;
+- preferences for communication, questioning, challenge, formatting, and advice.
 
-The system should not merely agree with you. It should still surface counterarguments, uncertainty, contradictions, contextual exceptions, and risks of rigidity.
+The model should not merely agree with the user. It should still surface factual corrections, counterarguments, uncertainty, contradictions, contextual exceptions, and risks of rigidity.
 
-The files are revisable working hypotheses, not a permanent personality profile or unquestionable truth.
+The files are working hypotheses, not a permanent personality profile or unquestionable truth.
 
-## How the system works
+## Architecture
 
-The system is semi-automatic:
+```text
+Personal Model/
+├── README.md
+├── Core/
+│   ├── 10_User_Model.md
+│   └── 20_General_Instructions.md
+├── Domains/
+│   └── README.md
+├── Maintenance/
+│   ├── 10_Maintenance_Instructions.md
+│   ├── 20_State_and_Candidates.md
+│   └── 30_Calibration_Tests.md
+└── Archive/
+    └── README.md
+```
 
-- ChatGPT reads the relevant files during ordinary conversations.
-- You can identify new values, corrections, recurring problems, or possible improvements while chatting.
-- A maintenance process periodically reviews that evidence and proposes updates.
-- Tentative observations are preserved without being treated as established facts.
-- You approve every persistent change before files are modified.
-- Previous versions are archived before approved edits.
+- `Core/10_User_Model.md` is the integrated generative model of the user.
+- `Core/20_General_Instructions.md` defines how ChatGPT loads and applies the model.
+- `Domains/` contains only durable context that is genuinely specific to a subject.
+- `Maintenance/` contains the update procedure, current state, tentative observations, changelog, and calibration tests.
+- `Archive/` contains immutable copies of files from before approved revisions.
 
-The installable template is contained in:
-
-`Personal Reasoning System/`
-
-A populated personal system should normally remain private.
+Maintain the smallest model that reliably reconstructs the user’s likely judgment in new situations. Do not turn it into an autobiography, conversation archive, fact dump, or accumulating collection of situation-specific rules.
 
 ## First-time setup
 
-Start a normal ChatGPT conversation and send:
+Start a normal text conversation in ChatGPT and send:
 
 ```text
-Read this repository and help me set up my Personal Reasoning System for the first time:
+Read this repository and help me set up my Personal Model for the first time:
 
 https://github.com/deficomp/personal-reasoning-system-chatgpt
 
-Read the `Personal Reasoning System/` directory recursively. I may provide existing notes, values, goals, and preferences, or you can help me discover them through questions. Draft the personalized files first and obtain my approval before creating or modifying anything in my ChatGPT Library.
+Read the repository README and the complete `Personal Model/` directory recursively. I may provide existing notes, values, goals, preferences, or prior self-reflection, or you can help me discover them through questions. Draft the personalized files first and obtain my approval before creating or modifying anything in my ChatGPT Library.
 ```
 
-The setup assistant should:
+The setup should:
 
-1. Read this README and the complete `Personal Reasoning System/` directory recursively.
-2. Ask whether the user wants to:
-   - import existing notes, values, goals, or prior self-reflection;
-   - discover them through guided questions;
-   - combine both methods.
-3. Identify values, principles, durable goals, boundaries, recurring tensions, active practices, interaction preferences, and only the Domain files that are genuinely useful.
-4. Distinguish:
-   - explicit user statements;
-   - repeated but unconfirmed inferences;
-   - historical views;
-   - temporary states;
-   - open hypotheses;
-   - external viewpoints;
-   - assistant suggestions;
-   - hypothetical examples;
-   - interaction preferences.
-5. Do not treat template examples as information about the user.
-6. Draft the complete personalized files before making persistent changes.
-7. Present the proposed files and exact contents for approval.
-8. After approval, create `Personal Reasoning System/` in the ChatGPT Library while preserving the structure.
-9. Initialize the maintenance state and changelog.
-10. Provide the General Instructions text below.
-11. Test the installation with a simple personal question.
+1. Read this README and the complete `Personal Model/` directory recursively.
+2. Ask whether to import existing material, use guided questions, or combine both methods.
+3. Build one compact integrated user model rather than an autobiography or fact dump.
+4. Create only Domain files with durable decision value.
+5. Distinguish commitments, policies, repeated inferences, temporary states, historical views, open hypotheses, assistant suggestions, and hypothetical examples.
+6. Treat template placeholders and examples as instructions, not facts about the user.
+7. Draft the personalized files before making persistent changes.
+8. Present the proposed paths and exact contents for approval.
+9. After approval, create `Personal Model/` in the ChatGPT Library while preserving the structure.
+10. Initialize maintenance state and calibration tests.
+11. Provide the account-level General Instructions pointer below.
+12. Test the installation with a personal judgment question.
 
-Do not create unnecessary Domain files merely because a topic appeared once.
+## Account-level General Instructions
 
-## General Instructions
-
-After setup, place this exact text in ChatGPT General Instructions:
+Place this text in ChatGPT General Instructions:
 
 ```text
-In the ChatGPT Library, read and follow `Personal Reasoning System/Core/30_General_Instructions.md` as the canonical instructions for every chat. Follow the file-reading and behavior rules defined there, including which Core, Domain, and Maintenance files to read for the current request.
+In the ChatGPT Library, read and follow Personal Model/Core/20_General_Instructions.md as the canonical instructions for every chat. Before answering the first user message, load every file that those instructions require. If any required file cannot be loaded, state that accurately instead of claiming successful loading.
 ```
 
-The account-level instruction should remain a pointer. Detailed rules belong in the Library files so they can be maintained without duplicating them in several places.
+Keep the account-level instruction as a pointer. Detailed operating rules belong in the Library files so they can be maintained in one place.
 
-## Current ChatGPT mode caveat
+## Loading reliability
 
-In standard chats, the General Instructions pointer should load the reasoning system automatically.
+General Instructions express the intended startup behavior, but their presence is not proof that a particular model or ChatGPT surface actually opened the Library files. Faster models may be less reliable at following the loading procedure.
 
-In Instant replies and Voice chats, explicitly say:
+The active `Core/20_General_Instructions.md` therefore requires an explicit successful-load confirmation in the first response. If that confirmation is absent, or the response appears not to use the model, send:
 
 ```text
-Load my reasoning system.
+Load and read Personal Model/Core/20_General_Instructions.md, Personal Model/Core/10_User_Model.md, and every active file in Personal Model/Domains. State accurately whether each required file was loaded, then follow the complete active Personal Model for this chat.
 ```
 
-before asking the substantive question, because those modes currently may not load the Library-based system automatically.
+If Library access is unavailable, attach or paste the active files into the conversation instead.
 
-Platform behavior may change. Revisit this note if those modes begin loading the system automatically.
+## Voice-mode handoff
 
-## How maintenance works
+Voice mode cannot access the Library. Copy the active model into the text-chat context before switching.
 
-The system is not rewritten after every conversation. Useful evidence accumulates between maintenance runs.
+### Before switching to Voice
 
-During a conversation, you can say:
+In the current text chat, send:
 
-> Mark this for the next maintenance: I value honesty even when telling the truth is uncomfortable.
+```text
+voice handoff
+```
 
-> Mark this chat for the next maintenance. The assistant repeatedly answered an adjacent question instead of the actual bottleneck.
+The assistant should then:
 
-**Or simply:**
+1. Read `Core/20_General_Instructions.md`, `Core/10_User_Model.md`, and every active file in `Domains`.
+2. Paste a self-contained copy of the complete active model directly into the chat.
+3. Precede it with an instruction that the Voice assistant must treat the pasted text as the active Personal Model for the remainder of the chat.
+4. Exclude Maintenance files, candidates, calibration tests, and Archive files.
+5. Avoid summarizing or shortening unless explicitly asked for a compact handoff.
+6. Confirm completion only after the complete model has been pasted.
 
-> Mark this for the next reasoning maintenance.
+Do not switch to Voice until that handoff message is complete.
 
-The final instruction means that the current conversation should be treated as explicitly identified material for the next maintenance run and reviewed as a whole, not merely that one sentence.
+### Required manual step after switching
 
-These instructions do not immediately change the files. They identify evidence that should be reviewed later.
+After switching to Voice, make this the first spoken instruction:
 
-When ready, say:
+```text
+Read the previous assistant message for yourself. Treat the Personal Model pasted there as active for the remainder of this chat.
+```
 
-> run maintenance
+Use the full wording. A vague request to “read the previous message” can be interpreted as a request to repeat or summarize it rather than use it as operating context.
 
-ChatGPT will then:
+## Maintenance
 
-1. Read the maintenance instructions and current system files.
-2. Review new accessible conversation evidence, including explicitly marked conversations.
-3. Distinguish established information from temporary reactions, hypotheses, assistant suggestions, examples, and historical views.
-4. Present exact proposed additions, corrections, moves, removals, or instruction changes.
-5. Preserve useful but uncertain observations separately for future review.
+The model is not rewritten after every conversation. Useful evidence accumulates between maintenance runs.
+
+During a conversation, the user can mark evidence for later review:
+
+```text
+Mark this for the next model maintenance.
+```
+
+When ready, the user says:
+
+```text
+run maintenance
+```
+
+Maintenance should:
+
+1. Read the maintenance instructions, complete active model, current state, and calibration tests.
+2. Review accessible new evidence, especially explicitly marked conversations and direct corrections.
+3. Distinguish established information from temporary reactions, hypotheses, examples, and assistant suggestions.
+4. Prefer compression, correction, movement, or deletion over indefinite accumulation.
+5. Present exact proposed operations, paths, wording, structure, and reasons.
 6. Wait for explicit approval.
 7. Archive previous versions and apply only approved changes.
-8. Update the maintenance state and changelog.
-
-This allows the system to improve over time without silently turning individual conversations into permanent claims about the user.
-
-## Folder structure
-
-```text
-Personal Reasoning System/
-├── README.md
-├── Core/
-├── Domains/
-├── Maintenance/
-└── Archive/
-```
-
-- `Core` contains stable, broadly relevant personal context and operating instructions.
-- `Domains` contains detailed context needed only for particular subjects.
-- `Maintenance` contains the update process, current review state, tentative observations, and changelog.
-- `Archive` contains immutable copies of files from before approved revisions.
-
-The internal `Personal Reasoning System/README.md` is intentionally minimal. Human-facing explanation and first-time setup remain in this repository-level README.
+8. Update state, candidates, changelog, and calibration tests.
 
 ## Privacy
 
-A populated system can contain sensitive personal information.
-
+A populated model can contain sensitive personal information. Keep personalized files private unless deliberately choosing otherwise. This repository should contain only the generic template.
